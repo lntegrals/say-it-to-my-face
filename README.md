@@ -5,11 +5,13 @@ University of Kansas — EECS 690, Human–Robot Interaction
 
 **[View the rendered paper](paper.pdf)**
 
+**[NAO controller, run instructions, and demo placeholder](https://github.com/lntegrals/say-it-to-my-face-nao)**
+
 Does a NAO robot remaining in the room during a post-interaction survey affect participants' survey responses?
 
 ![Watercolor concept illustration of a participant completing a survey with NAO present on the left and absent on the right.](say-it-to-my-face-banner.png)
 
-This repository contains our ACM-format paper draft, including the Introduction, Background, and 15 cited references. The illustration previews the study concept; it does not represent results.
+This repository contains our ACM-format paper draft, including the Introduction, Background, and planned Methods. The illustration previews the study concept; it does not represent results.
 
 ## Edit the paper
 
@@ -25,4 +27,4 @@ Keep `say-it-to-my-face-banner.png` alongside `main.tex` so the full-width tease
 - [ACM template](https://www.acm.org/publications/proceedings-template)
 - [Course GenAI policy](https://people.eecs.ku.edu/~s299s471/eecs690_hri_fa_2026/syllabus.html)
 
-OpenAI Codex assisted source identification, Background revision, and LaTeX preparation. The watercolor banner was generated with OpenAI image generation using the team's description and supplied NAO reference images. The generation prompt is in `banner-generation.txt`. Keep the paper's GenAI disclosure current as work continues.
+See the paper's GenAI Use section for the current disclosure. The banner generation prompt is in `banner-generation.txt`.

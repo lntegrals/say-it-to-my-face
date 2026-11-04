@@ -75,38 +75,30 @@ The present study builds on this literature by examining the robot's presence du
 
 \section{Methods}
 \label{sec:methods}
-% Deliverable 2: expand this section and update GenAI Use.
-
-\subsection{Study Records}
-\placeholder{AsPredicted URL; IRB number; data folder URL.}
-% The course page specifies UChicago SBS IRB and UChicago Box despite
-% being a KU course. Confirm the applicable institution with the instructor.
-\draftspace{20mm}
-
 \subsection{Research Questions and Hypotheses}
-\placeholder{RQ1; H1.}
-\draftspace{25mm}
+We ask whether participants evaluate NAO differently when it remains nearby during feedback collection than when it has been removed. We predict more favorable questionnaire ratings and less critical open-ended feedback in the Robot Present condition. We also examine whether the tone and content of verbal feedback differ between conditions. A difference would show that feedback depends on the evaluation setting; it would not establish which condition elicited more truthful responses.
 
 \subsection{Experimental Design and Conditions}
-\placeholder{Conditions, assignment, and ordering.}
-\draftspace{25mm}
+The planned study uses a randomized between-subjects design. Everyone completes the same trivia interaction before the conditions diverge. In Robot Present, NAO remains powered on, seated, and oriented toward the participant. It performs a silent arm-breathing animation without speaking, tracking, or responding to feedback. In Robot Absent, NAO is removed from sight and hearing before evaluation. The assigned condition continues through the questionnaire and verbal interview. The comparison tests the presence of an idling robot against its absence; it does not isolate the effect of breathing alone.
 
 \subsection{Interaction Context and Robot Implementation}
-\placeholder{Task, robot behavior, and public code repository URL.}
-\draftspace{25mm}
-\draftpage
+NAO hosts one practice question and eight multiple-choice trivia rounds. The participant answers aloud or passes, then NAO states its own answer. NAO's answer is predetermined rather than selected from the participant's response. Its answer is incorrect on rounds 4, 7, and 8 and correct on all other rounds, giving both groups the same opportunities to notice mistakes. NAO uses the same wording template for correct and incorrect answers.
+
+An operator uses a Python GUI to advance each turn and repeat a question if needed. The controller connects to NAOqi through the Python \texttt{qi} package, uses \texttt{ALTextToSpeech} for speech, and enables arm breathing through \texttt{ALMotion}. The breathing control is separate from trivia, and Autonomous Life is disabled. The implementation and run instructions are in the \href{https://github.com/lntegrals/say-it-to-my-face-nao}{public NAO controller repository}. The software flow has been rehearsed in dry-run mode; live speech and seated breathing are to be checked on the assigned robot during piloting.
 
 \subsection{Experimental Protocol}
-\placeholder{Participant steps.}
-\draftspace{40mm}
+After consent, the facilitator seats the participant at a fixed location facing NAO and gives standardized instructions. The operator advances the scripted trivia activity and waits for each response before triggering NAO's answer. NAO closes the activity with the same line for everyone. The participant briefly waits outside while the team prepares the assigned condition, using the same transition instructions and comparable waiting times across groups.
+
+The participant returns to the same seat and completes the same Qualtrics questionnaire independently. The facilitator then conducts a brief verbal interview using the same wording and order in both conditions. The facilitator asks about the interaction, including what worked, what did not, and what the participant would change, without drawing attention to NAO's location or the study hypothesis. The team debriefs the participant after collecting feedback, following the approved procedure. The operator logs any deviations, including technical interruptions.
 
 \subsection{Measures}
-\placeholder{Outcomes, instruments, and citations.}
-\draftspace{40mm}
+The planned questionnaire uses seven-point ratings of likability, perceived competence, trustworthiness, comfort, overall interaction quality, and willingness to interact again. Open-ended questions ask what participants liked, disliked, and would change. The interview provides additional examples and explanations. We plan to compare rating distributions and code written and verbal responses for the presence and nature of praise and criticism. Numerical ratings and qualitative feedback are distinct outcomes; we will not infer dishonesty from favorable ratings alone.
 
 \subsection{Participants}
-\placeholder{Counts per condition and demographics.}
-\draftspace{30mm}
+The target is at least 20 participants, with approximately equal allocation across conditions. We plan to collect demographics and prior experience with robots through the questionnaire. Actual group counts and demographic summaries will be reported after data collection.
+
+\subsection{Study Records}
+\placeholder{Add preregistration URL, approval identifier, and authorized data-folder link when available.}
 \draftpage
 
 \section{Results}
@@ -132,7 +124,7 @@ effect sizes, p-values, and Cohen's kappa.}
 \draftspace{40mm}
 
 \section{GenAI Use}
-OpenAI Codex was used for source identification, Background revision, and LaTeX preparation; OpenAI image generation was used to create the watercolor illustration.
+OpenAI Codex assisted with source identification, drafting and revising the Background and Methods, LaTeX preparation, and implementing and dry-run testing the NAO controller; OpenAI image generation was used to create the watercolor illustration.
 % This LaTeX scaffold was generated using OpenAI Codex.
 % The watercolor teaser illustration was generated using OpenAI image generation
 % from the team's study description and supplied NAO reference images.
