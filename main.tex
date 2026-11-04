@@ -84,7 +84,11 @@ The planned study uses a randomized between-subjects design. Everyone completes 
 \subsection{Interaction Context and Robot Implementation}
 NAO hosts one practice question and eight multiple-choice trivia rounds. The participant answers aloud or passes, then NAO states its own answer. NAO's answer is predetermined rather than selected from the participant's response. Its answer is incorrect on rounds 4, 7, and 8 and correct on all other rounds, giving both groups the same opportunities to notice mistakes. NAO uses the same wording template for correct and incorrect answers.
 
-An operator uses a Python GUI to advance each turn and repeat a question if needed. The controller connects to NAOqi through the Python \texttt{qi} package, uses \texttt{ALTextToSpeech} for speech, and enables arm breathing through \texttt{ALMotion}. The breathing control is separate from trivia, and Autonomous Life is disabled. The implementation and run instructions are in the \href{https://github.com/lntegrals/say-it-to-my-face-nao}{public NAO controller repository}. The software flow has been rehearsed in dry-run mode; live speech and seated breathing are to be checked on the assigned robot during piloting.
+An operator uses a Python GUI to advance each turn and repeat a question if needed. The controller connects to NAOqi through the Python \texttt{qi} package, uses \texttt{ALTextToSpeech} for speech, and enables arm breathing through \texttt{ALMotion}. The breathing control is separate from trivia, and Autonomous Life is disabled. The implementation and run instructions are available at:
+
+\noindent\url{https://github.com/lntegrals/say-it-to-my-face-nao}
+
+The software flow has been rehearsed in dry-run mode; live speech and seated breathing are to be checked on the assigned robot during piloting.
 
 \subsection{Experimental Protocol}
 After consent, the facilitator seats the participant at a fixed location facing NAO and gives standardized instructions. The operator advances the scripted trivia activity and waits for each response before triggering NAO's answer. NAO closes the activity with the same line for everyone. The participant briefly waits outside while the team prepares the assigned condition, using the same transition instructions and comparable waiting times across groups.
