@@ -10,18 +10,19 @@
 % Drafting layout: extra space remains in unfinished sections.
 % Switch to \draftspacingfalse when prose should determine the page count.
 \newif\ifdraftspacing
-\draftspacingtrue
+\draftspacingfalse
 \newcommand{\draftspace}[1]{\ifdraftspacing\par\vspace*{#1}\fi}
 \newcommand{\draftpage}{\ifdraftspacing\clearpage\fi}
 
+\newcommand{\reviewnote}[1]{\par\smallskip\noindent{\small\color{blue!50!black}\textbf{For review.} #1}\par\smallskip}
 \title{Say It to My Face}
 \author{Carter Steenhard}
 \affiliation{\institution{University of Kansas}\country{USA}}
-\author{Daniel Mccubbins}
+\author{Daniel McCubbins}
 \affiliation{\institution{University of Kansas}\country{USA}}
 \author{Pruthviraj Sadhankar}
 \affiliation{\institution{University of Kansas}\country{USA}}
-\renewcommand{\shortauthors}{Steenhard, Mccubbins, and Sadhankar}
+\renewcommand{\shortauthors}{Steenhard, McCubbins, and Sadhankar}
 
 \begin{document}
 
@@ -39,22 +40,21 @@
 
 \maketitle
 
+\raggedbottom
+
 % Deliverable 1: draft Introduction, Background, and GenAI Use.
 % Final report target: 6--8 pages, excluding references.
 % Replace bracketed prompts with your own writing.
 
 \section{Introduction}
 \label{sec:introduction}
-The field of Human-Robot Interaction (HRI) has expanded rapidly in recent years, with applications ranging from healthcare assistance to educational companions. As the integration of social robots into human environments grows, rigorous evaluation methods become paramount to ensure that user experience data accurately reflects the technology's true performance and impact \cite{fong2003}. Most HRI studies rely heavily on self-reported data, such as post-interaction questionnaires, to measure constructs like trust, likability, and competence. However, the reliability of these quantitative and qualitative measures is frequently influenced by contextual factors that may not be adequately controlled during the data collection phase which could result in significant differences in findings.
+How much does it matter where a robot sits when a participant evaluates it? In human--robot interaction (HRI), task performance captures only part of a user's experience \cite{fong2003}. Researchers also ask participants how they perceived the robot and what they would change. The circumstances under which people answer those questions may shape the feedback they give.
 
-A significant, yet often overlooked, variable in this evaluation process is the physical presence of the robot during the debriefing or survey phase. While prior work has extensively documented the effect of robot behavior during the interaction itself such as gaze, voice, and responsiveness \cite{nass2000} few studies have investigated how the immediate physical environment during post-interaction evaluation might induce psychological bias. It is well established in human-computer interaction (HCI) that the presence of a "judge" or an observer can alter respondent behavior \cite{nass1999}. We argue that in the context of HRI, the robot acts not only as an agent but also as a persistent physical artifact. When a participant is asked to evaluate a robot that is sitting silently in the room, the social dynamic differs from when the participant is alone with a tablet or laptop.
+People sometimes extend social conventions to computers \cite{nass2000}. For example, participants who evaluated a computer through that same computer gave more favorable responses than participants who used another medium \cite{nass1999}. A social robot can remain visible throughout an evaluation even when a separate device administers the survey. In that setting, a participant can address a researcher while the subject of the feedback sits nearby.
 
-This research addresses a gap in methodological rigor by investigating whether robot presence during post-study interviews biases how participants respond to live questionnaires. Specifically, we focus on psychological bias introduced by the social presence of the Robot. While Wizard-of-Oz (WoZ) techniques are common for controlling interaction variables \cite{riek2012}, the environmental context of the final evaluation is rarely standardized. If a robot's mere presence inflates positive feedback or suppresses critical feedback, the validity of comparative HRI studies may be compromised.
+\newpage We examined whether NAO's presence during a questionnaire and interview affected participants' ratings and their willingness to criticize the robot. We used a Wizard-of-Oz procedure \cite{riek2012} to standardize a trivia game for 20 participants. After the game, half completed the evaluation with NAO seated nearby. The other half completed it after NAO had been removed. We compared how participants rated the same robot on a standardized questionnaire and how they described their experience in their own words.
 
-To address this, we will conduct a controlled between-subjects experiment using the Nao robot. Participants will undergo a trivia game activity controlled via WoZ to ensure consistency in the experience. The key variable will not be until the post-interaction survey phase where one group will complete the questionnaire with the Nao robot physically present and active in the room, while the control group will complete it in the robot's absence. By measuring Likert-scale ratings and open-ended responses across these conditions, we aim to determine if perceived presence alters data validity. We will then have an interview with the participant to better allow the participant to express their feelings in regards to the experiment. If confirmed, our findings will help standardize the optimal degree of robot presence for future studies, ensuring that HRI evaluations reflect genuine user sentiment rather than artifact-induced social pressure.
-\draftpage
-
-\section{Background}
+\clearpage\section{Background}
 \label{sec:background}
 The evaluation of a social robot should include both the system's performance and the experiences of its users. \citet{fong2003} describe socially interactive robots as systems in which interaction with people is an important part of their design and function. Researchers therefore cannot rely solely on task completion or mechanical accuracy to determine whether an interaction was successful. They must also understand how participants perceive the robot and whether they would want to interact with it again. Standardized instruments such as the Godspeed questionnaires measure perceptions including likability, perceived intelligence, and safety \cite{bartneck2009}. Similarly, the Almere model combines social and functional factors to explain older adults' acceptance of assistive social agents \cite{heerink2010}. These approaches highlight the importance of subjective evaluation while raising questions about the circumstances in which that evaluation is collected.
 
@@ -70,127 +70,163 @@ Studies comparing physically present robots with mediated agents demonstrate tha
 
 Evidence concerning socially desirable responses to robots is also mixed. \citet{crowell2009} found that responses to embodied and disembodied agents depended on participant sex, voice characteristics, and the type of question being answered. Their findings caution against assuming that embodiment produces the same response across participants and measures. More directly, \citet{leichtmann2021} investigated robot evaluation in a between-subjects study involving 107 participants. Following a conversation with a robot, participants evaluated that experience through the same robot, a different robot, or a tablet. The predicted increases in likability and interaction-quality ratings when the same robot administered the evaluation were not supported. Their findings challenge the assumption that social responses to technology consistently produce more favorable evaluations and support further investigation of the circumstances under which such effects occur.
 
-The present study builds on this literature by examining the robot's presence during evaluation while keeping the questionnaire's administration method consistent. Participants will complete the same general interaction activity with NAO before independently answering a Qualtrics questionnaire. In the Robot Present condition, NAO will remain activated and facing the participant without speaking or engaging in further interaction. In the Robot Absent condition, NAO will be removed before the questionnaire begins. Wizard-of-Oz control provides a way to standardize the preceding activity, although the operator's role and the robot's behavior must still be carefully specified and reported \cite{riek2012}. Comparing numerical ratings and open-ended feedback will allow the study to examine whether responses differ between these evaluation settings. A difference would indicate sensitivity to the evaluation context, but would not, by itself, establish which responses are more truthful or identify social desirability as the sole explanation. The study therefore examines a specific boundary condition in HRI evaluation: whether the continued presence of a robot can influence feedback even when the robot does not administer the questionnaire.
-\draftspace{12mm}
+Our study held the evaluation medium constant. In both conditions, participants completed a Qualtrics questionnaire independently and then spoke with a human interviewer. Wizard-of-Oz control helped standardize the preceding interaction \cite{riek2012}. This design allowed us to examine whether the robot's continued presence mattered even when it neither asked the questions nor responded to the answers.
 
-\section{Methods}
+\clearpage\section{Methods}
 \label{sec:methods}
 \subsection{Research Questions and Hypotheses}
-We ask whether participants evaluate NAO differently when it remains nearby during feedback collection than when it has been removed. We predict more favorable questionnaire ratings and less critical open-ended feedback in the Robot Present condition. We also examine whether the tone and content of verbal feedback differ between conditions. A difference would show that feedback depends on the evaluation setting; it would not establish which condition elicited more truthful responses.
+We asked whether the presence of NAO during feedback collection changed participants' evaluations. We predicted more favorable questionnaire ratings with NAO present (H1) and less direct criticism in verbal feedback (H2). We also examined how participants described NAO's social role. Neither form of feedback provided an independent measure of honesty.
 
-\subsection{Experimental Design and Conditions}
-The planned study uses a randomized between-subjects design. Everyone completes the same trivia interaction before the conditions diverge. In Robot Present, NAO remains powered on, seated, and oriented toward the participant. It performs a silent arm-breathing animation without speaking, tracking, or responding to feedback. In Robot Absent, NAO is removed from sight and hearing before evaluation. The assigned condition continues through the questionnaire and verbal interview. The comparison tests the presence of an idling robot against its absence; it does not isolate the effect of breathing alone.
+\subsection{Participants and Design}
+Twenty participants aged 19--24 years ($M=20.50$, $SD=1.10$) took part in a between-subjects study. Ten completed the evaluation with NAO present and ten with NAO absent. Of the 19 participants who reported prior familiarity with NAO, 14 were unfamiliar with it, four were slightly familiar, and one was moderately familiar.
 
-\subsection{Interaction Context and Robot Implementation}
-NAO hosts one practice question and eight multiple-choice trivia rounds. The participant answers aloud or passes, then NAO states its own answer. NAO's answer is predetermined rather than selected from the participant's response. Its answer is incorrect on rounds 4, 7, and 8 and correct on all other rounds, giving both groups the same opportunities to notice mistakes. NAO uses the same wording template for correct and incorrect answers.
+Both groups played the same trivia game. The conditions diverged only during the subsequent evaluation. In the \emph{NAO present} condition, the robot remained powered on, seated, and oriented toward the participant. Its arms moved in a silent breathing animation. It did not speak, track the participant, or respond to feedback. In the \emph{NAO absent} condition, the team removed the robot from sight and hearing. The assigned condition continued through the questionnaire and interview.
 
-An operator uses a Python GUI to advance each turn and repeat a question if needed. The controller connects to NAOqi through the Python \texttt{qi} package, uses \texttt{ALTextToSpeech} for speech, and enables arm breathing through \texttt{ALMotion}. The breathing control is separate from trivia, and Autonomous Life is disabled. The implementation and run instructions are available at:
+\subsection{Interaction and Robot Implementation}
+NAO hosted a practice question followed by eight multiple-choice trivia rounds. Participants answered aloud or passed before hearing NAO's answer. The script fixed NAO's answers independently of each participant's responses. NAO answered incorrectly on rounds 4, 7, and 8, giving everyone the same opportunities to notice an error. The wording template was the same for correct and incorrect answers.
 
-\noindent\url{https://github.com/lntegrals/say-it-to-my-face-nao}
-
-The software flow has been rehearsed in dry-run mode; live speech and seated breathing are to be checked on the assigned robot during piloting.
+An operator used a Python interface to advance the script and repeat questions as needed. The controller connects to NAOqi through the Python \texttt{qi} package, uses \texttt{ALTextToSpeech} for speech, and controls arm breathing separately through \texttt{ALMotion}. The script disables Autonomous Life. The \href{https://github.com/lntegrals/say-it-to-my-face-nao}{public NAO controller repository} contains the implementation and run instructions.
 
 \subsection{Experimental Protocol}
-After consent, the facilitator seats the participant at a fixed location facing NAO and gives standardized instructions. The operator advances the scripted trivia activity and waits for each response before triggering NAO's answer. NAO closes the activity with the same line for everyone. The participant briefly waits outside while the team prepares the assigned condition, using the same transition instructions and comparable waiting times across groups.
-
-The participant returns to the same seat and completes the same Qualtrics questionnaire independently. The facilitator then conducts a brief verbal interview using the same wording and order in both conditions. The facilitator asks about the interaction, including what worked, what did not, and what the participant would change, without drawing attention to NAO's location or the study hypothesis. The team debriefs the participant after collecting feedback, following the approved procedure. The operator logs any deviations, including technical interruptions.
+The protocol specified that, after consent, the facilitator seated the participant facing NAO and provided standardized instructions. The operator waited for each response before triggering NAO's answer. At the end of the game, the participant stepped outside while the team prepared the evaluation condition. The participant returned to the same seat, completed the questionnaire independently, and answered the facilitator's interview questions. The protocol ended with a debriefing.
 
 \subsection{Measures}
-The planned questionnaire uses seven-point ratings of likability, perceived competence, trustworthiness, comfort, overall interaction quality, and willingness to interact again. Open-ended questions ask what participants liked, disliked, and would change. The interview provides additional examples and explanations. We plan to compare rating distributions and code written and verbal responses for the presence and nature of praise and criticism. Numerical ratings and qualitative feedback are distinct outcomes; we will not infer dishonesty from favorable ratings alone.
+The questionnaire included the 18-item Robotic Social Attributes Scale (RoSAS) \cite{carpinella2017}. Participants rated how closely they associated each word with NAO, from 1 (definitely not associated) to 9 (definitely associated). We averaged the six items in each subscale for each participant. Higher warmth and competence ratings and lower discomfort ratings indicate more favorable evaluations.
 
-\subsection{Participants}
-The target is at least 20 participants, with approximately equal allocation across conditions. We plan to collect demographics and prior experience with robots through the questionnaire. Actual group counts and demographic summaries will be reported after data collection.
-
-\subsection{Study Records}
-\placeholder{Add preregistration URL, approval identifier, and authorized data-folder link when available.}
-\draftpage
-
-\section{Results}
-\label{sec:results}
-Participants engaging with the Nao robot in similar ways throughout the procedure, but when the conditions became distinguishable during the post-interview variance was evident. Drawing on video, interview, and questionnaire data, the research team presents findings that illuminate recommendations for the impacts of robot presence in post-study environments.
-
-\subsection{Quantitative Findings}
-When participants of both groupings were presented with a questionnaire, the primary area of inquiry was the eighteen metrics described by the RoSAS scale. This scale~\cite{carpinella2017} uses the three dimensions of: warmth, competence, and discomfort to measure how the subject perceived robots. This highly emotional scale was assessed by each of our participants (N=20) and analyzed for general trends within either of the conditions.
-
-For the robot present the arithmetic mean (with standard deviation included in the parenthetical) of warmth, competence, and discomfort were respectively: 2.88 (0.69), 5.22 (1.51), 2.55 (0.70). For the robot absent condition the scores were respectively: 3.18 (1.34), 5.35 (1.63), and 2.65 (1.41). As highlighted in Figure~\ref{fig:rosas-subscales}, the quantitative values derived from the RoSAS questionnaire did not present any notable distinguishing characteristics between the two groups. This is further backed up by each category having a relatively large Welch p-value: 0.541, 0.852, 0.844.
-
-The findings based on information presented in the RoSAS assessment do not initially yield notable results for the study conducted. Neither confirming nor denying hypothesis one or hypothesis two, further findings must be analyzed.
-
-\begin{figure}[!htbp]
-  \centering
-  \includegraphics[width=\columnwidth]{figures/rosas-subscale-scores.png}
-  \caption{RoSAS Subscale Scores}
-  \Description{Grouped bar chart of mean warmth, competence, and discomfort scores for participants surveyed with the robot present or absent.}
-  \label{fig:rosas-subscales}
-\end{figure}
-
-\subsection{Qualitative Findings}
-Through an analysis on post-study interviews our hypotheses were studied on the basis of two thematic qualitative analyses. The first thematic analysis considered by the team of researchers was the expression of criticism denoted by the participants. The secondary theme studied was the perceived social presence of the robot as noted by participants. For qualitative coding there were a total of 20 participants randomly split into the either of the test conditions studied. All participants were asked the identical post-study interview questions. Qualitative coding took place on the basis of split coding with team members coding independent subsets of data as well as an overlap set of approximately 15\% of the data. The overlap set was studied on the basis of Krippendorff's alpha and yielded the following inter-coder reliability scores. Krippendorff's alpha was chosen because the research team was a group of greater than two coders and data from the study was exclusive from one another.
-
-\begin{table}[!htbp]
-  \caption{Summary of Krippendorff's Alpha and Inter-coder Agreement}
-  \label{tab:intercoder-agreement}
-  \centering
-  \begin{tabular}{@{}lcc@{}}
-    \toprule
-    Theme & Krippendorff's $\alpha$ & Agreement \\
-    \midrule
-    Expression of Criticism & 0.84 & 89\% \\
-    Perceived Social Presence & 0.68 & 78\% \\
-    \bottomrule
-  \end{tabular}
+\begin{table}[htbp]
+\caption{RoSAS items grouped by subscale. Each column contributes to one score per participant.}
+\label{tab:items}
+\centering
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+Warmth & Competence & Discomfort\\
+\midrule
+Feeling & Knowledgeable & Awful\\
+Happy & Interactive & Scary\\
+Organic & Responsive & Awkward\\
+Compassionate & Capable & Dangerous\\
+Social & Competent & Strange\\
+Emotional & Reliable & Aggressive\\
+\bottomrule
+\end{tabular*}
 \end{table}
 
-\subsubsection*{Expression of Criticism}
-The first theme studied, expression of criticism, was analyzed based on three general subthemes: direct criticism, softened criticism, and no expression being expressed. Softened criticism was elected when participants were willing to acknowledge shortcomings in the robots competence but first complemented it or acknowledged its potential upsides. It is most notable that N = 4 participants when interviewed without the robot present were willing to directly criticize the Nao robot whereas N = 0 participants offered direct criticism with the Nao in front of them and in the ``alive'' state described in the procedure. An example of such direct criticism was noted by Participant 16 who shared, ``I just felt like Nao was leading me on.'' Inversely, twice as many participants in the robot present condition (N = 6 compared to N = 3) expressed no criticism of the robot. Figure~\ref{fig:expression-of-criticism} graphically depicts the inverse trends within the thematic coding.
+Separate questions asked participants to rate the interaction overall and indicate their satisfaction. Open-ended survey items asked what they liked least and invited additional comments. The facilitator then asked five questions covering what participants liked, how well NAO performed its role, how comfortable they felt, what they would change, and whether they would interact with NAO again and why.
 
-\begin{figure}[!htbp]
-  \centering
-  \includegraphics[width=\columnwidth]{figures/expression-of-criticism.png}
-  \caption{Qualitative Findings -- Expression of Criticism}
-  \Description{Grouped bar chart of direct, softened, and no expressed criticism, with participant counts for both robot presence conditions.}
-  \label{fig:expression-of-criticism}
+\subsection{Analysis}
+We compared participant-level means using two-sided Welch tests. We report differences as present minus absent, with 95\% confidence intervals and Cohen's $d$ based on the pooled sample standard deviation. The overall interaction and satisfaction items were exploratory. We report unadjusted $p$-values.
+
+The interview coding distinguished direct criticism, softened criticism, and no expressed criticism. Softened criticism paired a concern with praise or acknowledgment of NAO's potential. A second classification captured the social role most evident in each interview: social discomfort, functional tool, or social companion.
+
+Nine interviews had ratings from at least two coders, including six with all three. We aligned corresponding responses across the three coding sheets and used nominal Krippendorff's $\alpha$ across overlapping ratings and unweighted Cohen's $\kappa$ for each pair. We excluded missing ratings from the relevant comparison. For an exploratory comparison of direct criticism versus all other responses, we used a two-sided Fisher exact test.
+
+\subsection{Study Records}
+\reviewnote{Confirm the approval authority and preregistration status against the original records. Add the AsPredicted link if registered and the restricted data archive link after checking instructor access. Verify the allocation procedure and live protocol with the team.}
+
+\clearpage
+\section{Results}
+\label{sec:results}
+\subsection{Questionnaire Ratings}
+Mean warmth was 0.30 points lower with NAO present. The corresponding differences for competence and discomfort were $-0.13$ and $-0.10$ points. None of the three confidence intervals excluded zero (Table~\ref{tab:tests}). The exploratory ratings of overall interaction and satisfaction also showed no statistically significant differences.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\columnwidth]{figures/rosas-subscale-scores.png}
+\caption{Mean RoSAS ratings by condition. Whiskers show one sample standard deviation on either side of the mean.}
+\Description{Means were close for all three subscales. Competence received the highest ratings in both conditions.}
+\label{fig:rosas}
 \end{figure}
 
-\subsubsection*{Perceived Social Presence}
-The second theme studied, perceived social presence, was analyzed based on three general subthemes: social discomfort, functional tool, and considering the Nao as a social companion. Coding was conducted on the basis of the best subtheme evident throughout the responses of a given participant. It is most notable that in the no robot present condition, N = 4 participants expressed a perceived social discomfort by the robot whereas N = 0 participants alluded to such discomfort when the robot was alongside them during the interview process. Additionally, it is notable that the Nao was equally perceived as a valid functional tool or social companion by participants when the robot was present. Companionship was notable in the responses of Participant 5 who shared, ``Me and Nao were lowkey hanging out.'' This perception was significantly greater than that of the individuals who did not have the nao robot in front of them. Figure~\ref{fig:perceived-social-presence} graphically depicts the trends that resulted from the second phase of thematic coding.
+\begin{table*}[t]
+\caption{Questionnaire results for 10 participants per condition. Differences and standardized effects use NAO present minus NAO absent. Intervals refer to raw mean differences. The final two comparisons are exploratory.}
+\label{tab:tests}
+\centering
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule
+Measure & Present $M$ ($SD$) & Absent $M$ ($SD$) & Difference [95\% CI] & $t$ & $df$ & $p$ & $d$\\
+\midrule
+Warmth & 2.88 (0.69) & 3.18 (1.34) & $-0.30$ [$-1.33$, 0.73] & $-0.627$ & 13.48 & .541 & $-0.281$\\
+Competence & 5.22 (1.51) & 5.35 (1.63) & $-0.13$ [$-1.61$, 1.34] & $-0.190$ & 17.90 & .852 & $-0.085$\\
+Discomfort & 2.55 (0.70) & 2.65 (1.41) & $-0.10$ [$-1.17$, 0.97] & $-0.201$ & 13.16 & .844 & $-0.090$\\
+\midrule
+Overall interaction & 5.00 (1.15) & 5.10 (1.20) & $-0.10$ [$-1.21$, 1.01] & $-0.190$ & 17.98 & .851 & $-0.085$\\
+Satisfaction & 4.70 (1.34) & 5.10 (1.29) & $-0.40$ [$-1.63$, 0.83] & $-0.682$ & 17.97 & .504 & $-0.305$\\
+\bottomrule
+\end{tabular*}
+\end{table*}
 
-\begin{figure}[!htbp]
-  \centering
-  \includegraphics[width=\columnwidth]{figures/perceived-social-presence.png}
-  \caption{Qualitative Findings -- Perceived Social Presence}
-  \Description{Grouped bar chart of social discomfort, functional tool, and social companion coding, with participant counts for both robot presence conditions.}
-  \label{fig:perceived-social-presence}
+\subsection{Interview Coding and Agreement}
+Agreement was higher for criticism than for social presence across all three coder pairs (Table~\ref{tab:agreement}). The small overlap sets make these estimates sensitive to individual disagreements. The category counts below use the most complete coding sheet, which reproduced the original figures.
+
+\begin{table}[htbp]
+\caption{Intercoder reliability by theme. The first row uses all overlapping interviews. The remaining rows compare pairs of coders on shared interviews.}
+\label{tab:agreement}
+\centering
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Comparison & $n$ & Criticism & Social presence\\
+\midrule
+All coders ($\alpha$) & 9 & .876 & .743\\
+Daniel--Pruthviraj ($\kappa$) & 9 & 1.000 & .824\\
+Daniel--Carter ($\kappa$) & 6 & .750 & .739\\
+Pruthviraj--Carter ($\kappa$) & 6 & .750 & .500\\
+\bottomrule
+\end{tabular*}
+\end{table}
+\reviewnote{Verify that these ratings preceded any reconciliation. Confirm the final coding sheet and the missing social-role code. One survey identifier occurs in opposite interview conditions and another has no interview match. We therefore compare groups separately for each data source.}
+
+\subsection{Expression of Criticism}
+Four of ten participants directly criticized NAO when it was absent, compared with none of ten when it was present (Figure~\ref{fig:crit}). The difference was $-40$ percentage points (sample odds ratio $=0$, two-sided Fisher exact $p=.087$). Four participants softened their criticism with NAO present and three did so with it absent. Six participants expressed no criticism with NAO present, compared with three with it absent.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\columnwidth]{figures/expression-of-criticism.png}
+\caption{Expression of criticism in the interview. Each participant contributed to one category.}
+\Description{Present versus absent counts were zero versus four direct, four versus three softened, and six versus three with no criticism.}
+\label{fig:crit}
+\end{figure}
+
+\subsection{Perceived Social Presence}
+With NAO present, five interviews described NAO as a functional tool and five as a social companion. In the absent condition, four interviews indicated social discomfort, two described a functional tool, and three described a companion. One absent-condition interview had no social-role classification (Figure~\ref{fig:role}).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\columnwidth]{figures/perceived-social-presence.png}
+\caption{Social role expressed during interviews. The uncoded observation is shown separately from the three thematic categories.}
+\Description{Social discomfort was coded in four absent interviews and no present interviews. One absent interview lacked a code.}
+\label{fig:role}
 \end{figure}
 
 \section{Discussion}
-\label{sec:discussion}
-The results found in the findings of the study illustrate important conclusions to the hypothesis and central question of the study. The discussion that follows primarily focuses on the results found during the qualitative analysis. Quantitative findings from the RoSAS scale where inconclusive, neither in support nor against the hypothesized conclusions to the study. Meaningful results generated from the thematic coding are therefore the focal point of discussed results.
+\subsection{Questionnaire Ratings and Verbal Criticism}
+The questionnaire results did not support H1. Participants rated warmth and competence slightly lower with NAO present, while discomfort was also slightly lower. These differences point in different directions for a favorable evaluation. The confidence intervals leave room for both higher and lower ratings.
 
-\subsection{Expression of Criticism}
-The expression of criticism that was found through thematic coding found an inverse relationship between the willingness to criticize and robot presence. It was found that in robot presence conditions it was significantly more likely that participants would express less criticism to the robot than when the robot was not present. The difference in direct criticism from both the robot absent condition and the robot present condition reveals an important finding that aligns with both hypothesis 1 and hypothesis 2 of the study. The thematic coding illustrates a highly positive bias to the robot present condition (H1) which in turn can affect the validity of data in a study by potentially limiting the candid nature of a post-study interview (H2; a derivative of H1).
+The clearest contrast concerned how participants voiced criticism. Only participants interviewed without NAO present offered direct criticism, even though both groups encountered the same scripted mistakes. The direction of this difference was consistent with H2, but the exploratory test was inconclusive. Participants in both conditions still raised concerns in softened terms.
 
-\subsection{Perceived Social Presence}
-The perceived social presence ratings found through thematic coding also found an important contrast between the two conditions that participants fell into. It was found that participants in the condition where the Nao robot was removed from the environment were significantly more likely to perceive social discomfort from the robot. Although not everyone in the robot absent condition expressed such discomfort, the results indicate that removing the Nao from the environment for post-study interviews allows participants to be increasingly natural in their perception of the social roles present during the test. Similar to the first round of thematic coding, N = 5 participants in the robot present condition found it to be a functional tool and N = 5 found it to be a social companion (all N= 10 participants in the condition fell into one of these cases). H1 and H2 are confirmed through this phase of thematic analysis because it illustrates that positive use cases or companionships were noted during all robot present cases whereas this was quite the opposite of the robot absent test condition.
-\draftpage
+Politeness offers one possible explanation \cite{nass2000,nass1999}. A participant looking at NAO while discussing its mistakes may have felt pressure to qualify a complaint. The interview did not measure that pressure directly. Further, the questionnaire asked participants to rate specific attributes, whereas the interviewer invited them to describe what they would change. These prompts gave participants different opportunities to express dissatisfaction. The group comparisons cannot establish that individual participants withheld criticism.
 
-\section{Conclusion}
+\subsection{Social Presence and Evaluation Practice}
+The distinction between feeling discomfort and describing it matters here. The four references coded as social discomfort came from the absent condition, but mean questionnaire discomfort was similar across groups. A participant might find it easier to describe an awkward interaction after the robot leaves. Alternatively, the groups may have differed in their experience of the game. Neither interpretation establishes whose account was more accurate.
+
+Researchers can make evaluations easier to compare by reporting where the robot was, whether it moved, and who collected the responses. When critical feedback is a priority, collecting it away from the robot is worth testing alongside a standardized questionnaire.
+
+\subsection{Limitations}
+With ten participants per condition, a single response changes a group percentage by ten points. The narrow age range and limited familiarity with NAO also constrain generalization to experienced users or other populations. The study involved one robot and a short trivia task. NAO's movement and its presence varied together, so a comparison with a stationary, powered-off robot could help distinguish those influences.
+
+The same human-led interview format may have introduced social pressure in both conditions. Social-role classifications also depended more on the coder than criticism classifications did, and one interview lacked a social-role code. A larger sample with independent coders unaware of the assigned condition would help assess the stability of these patterns.
+
+\clearpage\section{Conclusion}
 \label{sec:conclusion}
 \placeholder{One paragraph: findings and implications.}
 \draftspace{40mm}
 
 \section{Contributions}
-\placeholder{Carter Steenhard: role; Daniel Mccubbins: role; Pruthviraj Sadhankar: role.}
-\draftspace{40mm}
+Carter Steenhard, Daniel McCubbins, and Pruthviraj Sadhankar contributed to interview coding.
+\reviewnote{Confirm individual responsibilities before submission. The available materials suggest Carter worked on the NAO controller, survey revisions, and interview questions, Daniel on the protocol, interview records, and demo, and Pruthviraj on the quantitative analysis and presentation. File ownership alone does not establish authorship.}
 
 \section{GenAI Use}
-OpenAI Codex assisted with source identification, drafting and revising the Background and Methods, LaTeX preparation, and implementing and dry-run testing the NAO controller; OpenAI image generation was used to create the watercolor illustration.
-% This LaTeX scaffold was generated using OpenAI Codex.
-% The watercolor teaser illustration was generated using OpenAI image generation
-% from the team's study description and supplied NAO reference images.
-% Update the disclosure to reflect the team's actual use at each submission.
-\draftspace{20mm}
-\draftpage
+We used OpenAI Codex to identify sources and revise the Background and Methods, revise the Introduction, Results, and Discussion, check statistical analyses, prepare figures and \LaTeX{}, and implement and dry-run the NAO controller, and we used OpenAI image generation for the watercolor illustration.
+\clearpage
 
 \bibliographystyle{ACM-Reference-Format}
 \bibliography{references}
