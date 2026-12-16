@@ -14,7 +14,6 @@
 \newcommand{\draftspace}[1]{\ifdraftspacing\par\vspace*{#1}\fi}
 \newcommand{\draftpage}{\ifdraftspacing\clearpage\fi}
 
-\newcommand{\reviewnote}[1]{\par\smallskip\noindent{\small\color{blue!50!black}\textbf{For review.} #1}\par\smallskip}
 \title{Say It to My Face}
 \author{Carter Steenhard}
 \affiliation{\institution{University of Kansas}\country{USA}}
@@ -120,8 +119,12 @@ The interview coding distinguished direct criticism, softened criticism, and no 
 
 Nine interviews had ratings from at least two coders, including six with all three. We aligned corresponding responses across the three coding sheets and used nominal Krippendorff's $\alpha$ across overlapping ratings and unweighted Cohen's $\kappa$ for each pair. We excluded missing ratings from the relevant comparison. For an exploratory comparison of direct criticism versus all other responses, we used a two-sided Fisher exact test.
 
-\subsection{Study Records}
-\reviewnote{Confirm the approval authority and preregistration status against the original records. Add the AsPredicted link if registered and the restricted data archive link after checking instructor access. Verify the allocation procedure and live protocol with the team.}
+\subsection{Study Records and Data Quality}
+One survey identifier appeared in two interview records assigned to different conditions. A second survey identifier had no matching interview record. We used the condition labels recorded in each dataset and analyzed the questionnaire and interview responses separately. These comparisons describe group patterns and cannot link a participant's ratings to their comments.
+
+The questionnaire summary sheet and the original item responses yielded different mean discomfort scores for the absent condition (2.81 and 2.65, respectively). We calculated all three subscales from the original item responses and used those values throughout.
+
+The available study records did not establish the approval authority or preregistration status. This report includes no participant identifiers.
 
 \clearpage
 \section{Results}
@@ -156,7 +159,7 @@ Satisfaction & 4.70 (1.34) & 5.10 (1.29) & $-0.40$ [$-1.63$, 0.83] & $-0.682$ & 
 \end{table*}
 
 \subsection{Interview Coding and Agreement}
-Agreement was higher for criticism than for social presence across all three coder pairs (Table~\ref{tab:agreement}). The small overlap sets make these estimates sensitive to individual disagreements. The category counts below use the most complete coding sheet, which reproduced the original figures.
+Agreement was higher for criticism than for social presence across all three coder pairs (Table~\ref{tab:agreement}). The small overlap sets make these estimates sensitive to individual disagreements. We used the most complete individual coding sheet for the category counts. It contained 20 criticism ratings and 19 social-role ratings. We could not verify whether the coders had discussed disagreements before saving the ratings. The coefficients therefore describe agreement among the recorded labels, and the independence of those labels remains uncertain.
 
 \begin{table}[htbp]
 \caption{Intercoder reliability by theme. The first row uses all overlapping interviews. The remaining rows compare pairs of coders on shared interviews.}
@@ -173,7 +176,6 @@ Pruthviraj--Carter ($\kappa$) & 6 & .750 & .500\\
 \bottomrule
 \end{tabular*}
 \end{table}
-\reviewnote{Verify that these ratings preceded any reconciliation. Confirm the final coding sheet and the missing social-role code. One survey identifier occurs in opposite interview conditions and another has no interview match. We therefore compare groups separately for each data source.}
 
 \subsection{Expression of Criticism}
 Four of ten participants directly criticized NAO when it was absent, compared with none of ten when it was present (Figure~\ref{fig:crit}). The difference was $-40$ percentage points (sample odds ratio $=0$, two-sided Fisher exact $p=.087$). Four participants softened their criticism with NAO present and three did so with it absent. Six participants expressed no criticism with NAO present, compared with three with it absent.
@@ -222,7 +224,6 @@ The same human-led interview format may have introduced social pressure in both 
 
 \section{Contributions}
 Carter Steenhard, Daniel McCubbins, and Pruthviraj Sadhankar contributed to interview coding.
-\reviewnote{Confirm individual responsibilities before submission. The available materials suggest Carter worked on the NAO controller, survey revisions, and interview questions, Daniel on the protocol, interview records, and demo, and Pruthviraj on the quantitative analysis and presentation. File ownership alone does not establish authorship.}
 
 \section{GenAI Use}
 We used OpenAI Codex to identify sources and revise the Background and Methods, revise the Introduction, Results, and Discussion, check statistical analyses, prepare figures and \LaTeX{}, and implement and dry-run the NAO controller, and we used OpenAI image generation for the watercolor illustration.
